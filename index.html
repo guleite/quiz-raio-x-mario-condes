@@ -252,6 +252,10 @@ body.tela-arg .stage::before{content:"";position:absolute;inset:0;background:var
 .vduo{--vh:calc(var(--z)*clamp(150px,calc(var(--stage-h,80vh)*.33),340px));--vw:calc(var(--vh)*9/16);display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "lead" "video" "rest";justify-items:center;align-items:center}
 .vduo>.vpanel{height:var(--vh)}
 .v-head,.v-lead,.v-rest{width:100%}
+/* Celular em pé (pedido do usuário): vídeo grande, e nessas telas a pessoa pode rolar um pouco (o encaixar() não encolhe) */
+@media (max-width:600px) and (orientation:portrait){
+  .vduo{--vw:min(calc(var(--cw)*.66),300px);--vh:calc(var(--vw)*16/9)}
+}
 .v-head{grid-area:head}.v-lead{grid-area:lead}.v-rest{grid-area:rest}.vduo>.vpanel{grid-area:video}
 .v-head,.v-lead,.v-rest{display:grid;gap:var(--gap);align-content:start;min-width:0}
 .v-lead .lead{font-size:calc(var(--fs-lead)*.94)}
@@ -599,7 +603,9 @@ var P = {
 };
 var QORDER = ['vinculo','sobra','comprometido','emprestimo','total','cartao','vergonha','familia','recaida','obstaculo','imprevisto','futuro','prontidao'];
 /* A última tela é a compra do e-book ("livro"). */
-var FLOW = ['intro','sobra','comprometido','arg-salario','emprestimo','total','cartao','historia','vergonha','familia','arg-peso','recaida','obstaculo','arg-metodo','imprevisto','futuro','autoridade','prontidao','nome','analise','resultado','plano','livro'];
+var FLOW = ['intro','sobra','comprometido','arg-salario','emprestimo','total','cartao','historia','vergonha','familia','arg-peso','recaida','obstaculo','arg-metodo','imprevisto','futuro','autoridade','prontidao','nome','analise','resultado','livro'];
+/* Pedido do usuário: do resultado vai direto para o anúncio do livro. A tela "plano" (TELAS.plano) ficou fora do fluxo;
+   para voltar com ela, ponha 'plano' entre 'resultado' e 'livro'. */
 var FASES = [{nome:'Sua realidade', de:0, ate:7}, {nome:'O peso da dívida', de:8, ate:13}, {nome:'O caminho', de:14, ate:17}];
 var ARG = ['arg-salario','historia','arg-peso','arg-metodo','autoridade','livro'];      // fundo verde com damasco
 
@@ -709,6 +715,8 @@ function encaixar(){
   b.classList.remove('fit1','fit2','fit3','fit4');
   b.style.removeProperty('--z');
   if(!t) return;
+  /* Telas com vídeo no celular em pé: o vídeo fica grande e a tela pode rolar (pedido do usuário) */
+  if(t.classList.contains('vduo') && window.matchMedia && matchMedia(CELULAR_EM_PE).matches) return;
   var cs=getComputedStyle(sc);
   /* folga: só no crescimento, para a entrada animada (sobe 18px) e a troca de fonte não criarem rolagem */
   function cabe(folga){ return t.getBoundingClientRect().height <= sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 1 - (folga||0); }
