@@ -159,7 +159,9 @@ body.com-prog .logo-i{display:block}
 .stage{flex:1;min-height:0;position:relative;overflow:hidden;transition:background-color .5s}
 body.tela-arg .stage{background:var(--forest)}
 body.tela-arg .stage::before{content:"";position:absolute;inset:0;background:var(--img-damasco) center/700px auto repeat;opacity:.07;pointer-events:none}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding-block:var(--pad);-webkit-overflow-scrolling:touch}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding-block:var(--pad);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+/* Sem barra de rolagem visível: no computador ela roubava 15px de largura enquanto o encaixar() media e a tela ficava mais alta do que o medido */
+.screen::-webkit-scrollbar{display:none}
 .screen>.wrap{flex:1 0 auto;display:flex;flex-direction:column}
 .tela{width:100%;margin-block:auto;text-align:center}   /* centraliza na vertical quando sobra espaço; texto sempre centralizado */
 .screen.enter{animation:enter .42s cubic-bezier(.2,.7,.2,1) both}
@@ -175,9 +177,10 @@ body.tela-arg .stage::before{content:"";position:absolute;inset:0;background:var
 .sub{color:var(--muted);font-size:calc(var(--z)*15px);margin-top:calc(var(--gap)*-.5)}
 .lead{color:var(--muted);font-size:var(--fs-lead);max-width:62ch;margin-inline:auto}
 .lead b{color:var(--text);font-weight:700}
-.kicker{font-family:var(--display);font-weight:600;font-size:calc(var(--z)*15px);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.kicker{font-family:var(--display);font-weight:600;font-size:calc(var(--z)*15px);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-wrap:balance}
+.nw{white-space:nowrap}
 .h-sec{font-size:calc(var(--z)*clamp(18px,2.6vh,22px));letter-spacing:.02em}
-.disc{font-size:12px;color:var(--faint);line-height:1.45}
+.disc{font-size:calc(var(--z)*12px);color:var(--faint);line-height:1.45}
 
 /* ---------- Opções ---------- */
 .opts{display:grid;gap:calc(var(--z)*clamp(6px,1.1vh,10px))}
@@ -216,21 +219,21 @@ body.tela-arg .stage::before{content:"";position:absolute;inset:0;background:var
 .s-intro h1 span{display:block}
 .q1{display:grid;gap:calc(var(--z)*10px);padding-top:4px}
 .q1 h2{font-size:calc(var(--z)*clamp(18px,min(calc(var(--cw)*.05),3.2vh),22px));letter-spacing:.02em}
-.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:13.5px;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:calc(var(--z)*13.5px);color:var(--muted)}
 .facts span{display:inline-flex;align-items:center;gap:8px}
 .facts svg{width:16px;height:16px;color:var(--gold);flex:none}
 .sign{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--moss);border-radius:6px;background:rgba(6,37,34,.7);text-align:left}
 .avatar{width:44px;height:44px;border-radius:50%;background:var(--img-livro) 50% 22%/250% auto no-repeat;border:2px solid var(--gold)}
-.sign p{font-size:13px;color:var(--muted);line-height:1.45}
+.sign p{font-size:calc(var(--z)*13px);color:var(--muted);line-height:1.45}
 .sign b{color:var(--text)}
 
 /* ---------- Telas de argumento ---------- */
 .quote{display:grid;gap:6px;padding-top:calc(var(--gap)*.8);border-top:1px solid var(--line);margin:0}
 .quote q{font-family:var(--serif);font-style:italic;font-weight:400;font-size:calc(var(--z)*clamp(18px,min(calc(var(--cw)*.05),3vh),22px));line-height:1.28;quotes:"“" "”";color:var(--text)}
 .quote q::before,.quote q::after{color:var(--gold)}
-.quote figcaption{font-size:13.5px;color:var(--muted)}
+.quote figcaption{font-size:calc(var(--z)*13.5px);color:var(--muted)}
 .quote figcaption b{color:var(--gold);font-weight:700}
-.note{font-size:12px;color:var(--faint);line-height:1.4}
+.note{font-size:calc(var(--z)*12px);color:var(--faint);line-height:1.4}
 
 /* Trilha da história: 2016 → 2019 → hoje */
 .trilha{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -245,7 +248,7 @@ body.tela-arg .stage::before{content:"";position:absolute;inset:0;background:var
 /* Tela com reel vertical: o vídeo toca sozinho, sem som.
    Título em cima, texto ao lado do vídeo (vídeo à direita), o resto embaixo.
    Celular deitado: tudo à esquerda e o vídeo inteiro à direita, na altura da tela (bloco no fim do CSS). */
-.vduo{--vw:calc(var(--z)*clamp(108px,calc(var(--cw)*.38),170px));display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr) var(--vw);grid-template-areas:"head head" "lead video" "rest rest";align-items:center}
+.vduo{--vw:min(calc(var(--z)*clamp(108px,calc(var(--cw)*.38),170px)),calc(var(--cw)*.46));display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr) var(--vw);grid-template-areas:"head head" "lead video" "rest rest";align-items:center}
 .v-head{grid-area:head}.v-lead{grid-area:lead}.v-rest{grid-area:rest}.vduo>.vpanel{grid-area:video}
 .v-head,.v-lead,.v-rest{display:grid;gap:var(--gap);align-content:start;min-width:0}
 .v-lead .lead{font-size:calc(var(--fs-lead)*.94)}
@@ -263,7 +266,7 @@ body.tela-arg .stage::before{content:"";position:absolute;inset:0;background:var
 /* Comparação de parcelas */
 .compare{display:grid;gap:calc(var(--z)*10px);padding:calc(var(--z)*14px) 16px;border:1px solid var(--line);border-radius:6px;background:rgba(4,23,22,.55)}
 .cmp-row{display:grid;gap:5px}
-.cmp-top{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-variant-numeric:tabular-nums}
+.cmp-top{display:flex;justify-content:space-between;gap:12px;font-size:calc(var(--z)*15px);font-variant-numeric:tabular-nums}
 .cmp-top b{font-family:var(--display);font-size:calc(var(--z)*22px);letter-spacing:.03em;line-height:1.1}
 .cmp-bar{height:10px;border-radius:3px;background:var(--moss);overflow:hidden}
 .cmp-bar i{display:block;height:100%;border-radius:3px}
@@ -279,11 +282,11 @@ body.tela-arg .stage::before{content:"";position:absolute;inset:0;background:var
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--moss);border:1px solid var(--moss);border-radius:6px;overflow:hidden}
 .stats div{display:grid;gap:2px;align-content:start;justify-items:center;padding:calc(var(--z)*10px) 6px;background:var(--forest)}
 .stats b{font-family:var(--display);font-weight:700;font-size:calc(var(--z)*clamp(22px,3.4vh,28px));line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
-.stats span{font-size:11.5px;color:var(--muted);line-height:1.3}
+.stats span{font-size:calc(var(--z)*11.5px);color:var(--muted);line-height:1.3}
 .palcos{display:grid;gap:8px}
-.palcos > span{font-size:13px;font-weight:700;color:var(--muted)}
+.palcos > span{font-size:calc(var(--z)*13px);font-weight:700;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--moss);border-radius:20px;background:transparent;font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--moss);border-radius:20px;background:transparent;font-size:calc(var(--z)*13px);font-weight:600;color:var(--text);line-height:1.3}
 button.tag{cursor:pointer;border-color:rgba(242,195,91,.55)}
 button.tag svg{width:12px;height:12px;color:var(--gold)}
 button.tag:hover{border-color:var(--gold)}
@@ -323,7 +326,7 @@ button.tag:hover{border-color:var(--gold)}
 .mini .p-liq b{font-family:var(--display);font-size:calc(var(--z)*26px);line-height:1}
 .hbar{display:flex;height:calc(var(--z)*30px);border-radius:3px;overflow:hidden;background:#3F9A6B}
 .hbar i{display:block;height:100%;background:repeating-linear-gradient(135deg,#B8432F 0 8px,#A63B28 8px 16px);transition:width .25s ease}
-.hleg{display:flex;justify-content:space-between;gap:12px;padding-top:8px;font-size:13.5px;font-weight:600}
+.hleg{display:flex;justify-content:space-between;gap:12px;padding-top:8px;font-size:calc(var(--z)*13.5px);font-weight:600}
 .hleg span{display:inline-flex;align-items:center;gap:7px}
 .hleg i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .hleg .l1 i{background:#B8432F}.hleg .l2 i{background:#3F9A6B}
@@ -335,12 +338,12 @@ button.tag:hover{border-color:var(--gold)}
 .range input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--gold) 0 var(--v),var(--moss) var(--v) 100%)}
 .range input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--gold);border:4px solid var(--ink);box-shadow:0 0 0 2px var(--gold)}
 .range input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold);border:4px solid var(--ink);box-shadow:0 0 0 2px var(--gold)}
-.range-scale{display:flex;justify-content:space-between;font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.range-scale{display:flex;justify-content:space-between;font-size:calc(var(--z)*12.5px);color:var(--faint);font-variant-numeric:tabular-nums}
 .par{display:grid;gap:4px;justify-items:center}
 
 /* ---------- Nome / análise ---------- */
 .field{display:grid;gap:6px}
-.field label,.field .lbl{font-size:14px;font-weight:700}
+.field label,.field .lbl{font-size:calc(var(--z)*14px);font-weight:700}
 .inp{width:100%;min-height:calc(var(--z)*50px);padding:0 16px;border-radius:5px;border:1px solid var(--line);background:rgba(4,23,22,.85);color:var(--text);font:600 17px var(--body);text-align:center;transition:border-color .2s}
 .inp::placeholder{color:var(--faint);font-weight:500}
 .inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,195,91,.18)}
@@ -691,14 +694,26 @@ function mostrar(dir){
   track('quiz_etapa',{etapa:id, posicao:S.i});
 }
 /* Sem rolagem: se a tela não couber na janela, encolhe tudo em até 4 níveis.
-   Primeiro só reduz (fit1, fit2); depois some o que está marcado com a classe "x" (fit3) e, por fim, reduz mais (fit4). */
+   Primeiro só reduz (fit1, fit2); depois some o que está marcado com a classe "x" (fit3) e, por fim, reduz mais (fit4).
+   No celular em pé acontece também o contrário: se sobrar altura, tudo cresce (até +30%) para a tela ficar cheia. */
+var CELULAR_EM_PE = '(max-width:600px) and (orientation:portrait)';
 function encaixar(){
   var sc=$('.screen',stage), t=sc && $('.tela',sc), b=document.body;
   medirPalco();
   b.classList.remove('fit1','fit2','fit3','fit4');
+  b.style.removeProperty('--z');
   if(!t) return;
   var cs=getComputedStyle(sc);
-  function cabe(){ return t.getBoundingClientRect().height <= sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 1; }
+  /* folga: só no crescimento, para a entrada animada (sobe 18px) e a troca de fonte não criarem rolagem */
+  function cabe(folga){ return t.getBoundingClientRect().height <= sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 1 - (folga||0); }
+  if(cabe()){
+    if(window.matchMedia && matchMedia(CELULAR_EM_PE).matches){
+      var z=1;
+      for(var k=105; k<=130; k+=5){ b.style.setProperty('--z', (k/100).toFixed(2)); if(cabe(28)) z=k; else break; }
+      if(z>100) b.style.setProperty('--z', (z/100).toFixed(2)); else b.style.removeProperty('--z');
+    }
+    return;
+  }
   for(var n=1; n<=4 && !cabe(); n++) b.classList.add('fit'+n);
   /* Tela pequena demais até no menor nível (ex.: iPhone SE antigo): volta para o nível 3,
      que ainda é confortável de ler, e deixa rolar em vez de miniaturizar o texto. */
@@ -712,7 +727,14 @@ window.addEventListener('resize', function(){
   if(a && (a.tagName==='INPUT'||a.tagName==='TEXTAREA')) return;   // teclado do celular abrindo: não mexe
   clearTimeout(tRes); tRes=setTimeout(encaixar, 120);
 });
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(encaixar);
+if(document.fonts && document.fonts.ready){
+  /* Algumas fontes só baixam quando a tela que as usa aparece (ex.: Marcellus no plano).
+     Carrega todas de uma vez e mede de novo sempre que uma nova fonte chegar. */
+  ['700 1em "Barlow Condensed"','600 1em "Barlow Condensed"','400 1em Manrope','600 1em Manrope','700 1em Manrope','800 1em Manrope','italic 400 1em "Source Serif 4"','400 1em Marcellus'].forEach(function(f){ try{ document.fonts.load(f); }catch(e){} });
+  document.fonts.ready.then(encaixar);
+  var tFonte=null;
+  if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function(){ clearTimeout(tFonte); tFonte=setTimeout(encaixar, 60); });
+}
 /* "R$ 480" nunca quebra entre o símbolo e o número (só no texto visível; atributos ficam intactos) */
 function semQuebra(raiz){
   var w=document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null), n;
@@ -1154,7 +1176,7 @@ TELAS.livro = function(){
     '<div class="livro-info">'+
       '<p class="kicker x">E-book do Coronel</p>'+
       '<h1 class="h-arg sm">'+(S.nome? esc(S.nome)+', o passo a passo completo está no livro.' : 'O passo a passo completo está no livro.')+'</h1>'+
-      '<p class="lead">Seu Raio-X indicou começar '+pil.art+' '+esc(pil.n)+'. No e-book, o Coronel ensina o Método CONDES inteiro, das dívidas aos investimentos.</p>'+
+      '<p class="lead">Seu Raio-X indicou começar '+pil.art+' '+esc(pil.n)+'. No <span class="nw">e-book</span>, o Coronel ensina o Método CONDES inteiro, das dívidas aos investimentos.</p>'+
       '<div class="preco"><b>'+esc(PRECO_VISTA)+'</b><span>à vista, ou <strong>'+esc(PRECO_PARCELA)+'</strong> no cartão</span></div>'+
       '<a class="btn btn-gold btn-block" id="btnComprar" href="'+esc(checkoutUrl())+'" target="_blank" rel="noopener">Quero o meu e-book'+IC.arrow+'</a>'+
       '<ul class="garante">'+
