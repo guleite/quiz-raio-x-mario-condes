@@ -17,6 +17,8 @@
 <!--
   RAIO-X DO CONTRACHEQUE · funil-quiz do Método CONDES (Cel. Mário Lopes Condes)
   Fonte editável: landing-page/_editavel-quiz/quiz.template.html  ->  build.ps1 gera os arquivos finais com as imagens embutidas.
+  ATENÇÃO (06/12/2026): GTM, link do checkout, preço 12x de R$ 4,16 e o evento clique_comprar foram alterados
+  direto neste arquivo, porque a fonte editável não estava no computador. Leve essas mudanças para a fonte antes do próximo build.
 
   REGRA DE LAYOUT: cada tela cabe inteira na altura da janela, sem rolagem.
     - Em qualquer aparelho o quiz é uma coluna estreita e centralizada, como no celular
@@ -33,10 +35,12 @@
     CHECKOUT       link do checkout Hotmart do e-book (o mesmo das landing pages do livro)
     PRECO_VISTA / PRECO_PARCELA   preço exibido (definido pelo cliente)
 
-  RASTREAMENTO (produção): cole os snippets oficiais do Pixel da Meta e do GA4 no <head> do site.
+  RASTREAMENTO (produção): Google Tag Manager GTM-TNRQ2PSQ, o mesmo contêiner do site coronelmariocondes.com.br.
+    Pixel da Meta e GA4 são configurados dentro do GTM, não aqui.
     Eventos disparados (sem dados pessoais): quiz_inicio (Meta: ViewContent) · quiz_resposta · quiz_etapa
-    quiz_concluido (Meta: CompleteRegistration) · begin_checkout (Meta: InitiateCheckout) · video_play · video_som
-    A compra (Purchase) fica registrada pelo Pixel configurado dentro da Hotmart.
+    quiz_concluido (Meta: CompleteRegistration) · clique_comprar (evento personalizado, NÃO é InitiateCheckout) · video_play · video_som
+    No GTM, não crie gatilho de clique no botão de compra para o InitiateCheckout.
+    O InitiateCheckout e a compra (Purchase) ficam registrados pelo Pixel configurado dentro da Hotmart.
   Também empurra os mesmos eventos para window.dataLayer (GTM).
 
   CONTEÚDO: só material real. Fatos do Coronel tirados de coronelmariocondes.com.br/livro e do Instagram
@@ -45,6 +49,13 @@
 
   ATALHO DE APRESENTAÇÃO: abrir com #exemplo no fim do link mostra um resultado com respostas fictícias.
 -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TNRQ2PSQ');</script>
+<!-- End Google Tag Manager -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500&family=Marcellus&display=swap">
@@ -471,6 +482,10 @@ dialog.vdlg::backdrop{background:rgba(2,12,11,.82);backdrop-filter:blur(4px)}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TNRQ2PSQ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header class="topo">
   <div class="wrap topo-row">
@@ -501,10 +516,10 @@ dialog.vdlg::backdrop{background:rgba(2,12,11,.82);backdrop-filter:blur(4px)}
 'use strict';
 
 /* ======================= CONFIG ======================= */
-/* Checkout Hotmart do e-book (o mesmo das landing pages do livro, definido pelo usuário em 18/11/2026) */
-var CHECKOUT = 'https://pay.hotmart.com/V108538792P?checkoutMode=10&bid=1795028839024&fromExitPopup=true';
+/* Checkout Hotmart do e-book (o mesmo das landing pages do livro, definido pelo usuário em 06/12/2026) */
+var CHECKOUT = 'https://pay.hotmart.com/V108538792P?checkoutMode=10';
 var PRECO_VISTA = 'R$ 49,90';                    // preço definido pelo cliente
-var PRECO_PARCELA = '12x de R$ 5,16';
+var PRECO_PARCELA = '12x de R$ 4,16';
 var PRODUTO = {item_id:'V108538792P', item_name:'Servidor Público Rumo à Liberdade Financeira', price:49.90, currency:'BRL'};
 /* Depoimentos REAIS (prints ou relatos autorizados). Vazio = não aparece. O primeiro entra na tela de autoridade.
    Formato: {texto:'...', nome:'Nome S.', cargo:'Cargo, órgão'} */
@@ -643,7 +658,7 @@ function listaPt(arr){if(arr.length<2)return arr.join('');return arr.slice(0,-1)
 
 function track(name, params){
   params = params || {};
-  var META = {quiz_inicio:'ViewContent', quiz_concluido:'CompleteRegistration', begin_checkout:'InitiateCheckout'};
+  var META = {quiz_inicio:'ViewContent', quiz_concluido:'CompleteRegistration'};
   try{ if(typeof window.fbq==='function'){ if(META[name]) fbq('track',META[name],params); else fbq('trackCustom',name,params);} }catch(e){}
   try{ if(typeof window.gtag==='function') gtag('event',name,params); }catch(e){}
   try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:name},params)); }catch(e){}
@@ -1191,7 +1206,7 @@ TELAS.livro = function(){
       '<p class="kicker x">E-book do Coronel</p>'+
       '<h1 class="h-arg sm">'+(S.nome? esc(S.nome)+', o passo a passo completo está no livro.' : 'O passo a passo completo está no livro.')+'</h1>'+
       '<p class="lead">Seu Raio-X indicou começar '+pil.art+' '+esc(pil.n)+'. No <span class="nw">e-book</span>, o Coronel ensina o Método CONDES inteiro, das dívidas aos investimentos.</p>'+
-      '<div class="preco"><b>'+esc(PRECO_VISTA)+'</b><span>à vista, ou <strong>'+esc(PRECO_PARCELA)+'</strong> no cartão</span></div>'+
+      '<div class="preco"><b>'+esc(PRECO_PARCELA)+'</b><span>no cartão, ou <strong>'+esc(PRECO_VISTA)+'</strong> à vista</span></div>'+
       '<a class="btn btn-gold btn-block" id="btnComprar" href="'+esc(checkoutUrl())+'" target="_blank" rel="noopener">Quero o meu e-book'+IC.arrow+'</a>'+
       '<ul class="garante">'+
         '<li>'+IC.lock+'<span>Compra segura na Hotmart: Pix, cartão, boleto ou PayPal.</span></li>'+
@@ -1204,7 +1219,8 @@ TELAS.livro = function(){
 LIGAR.livro = function(){
   var r=S.res||calcular(), b=$('#btnComprar',stage);
   if(b) b.addEventListener('click', function(){
-    track('begin_checkout',{value:PRODUTO.price, currency:'BRL', items:[PRODUTO], origem:'quiz', indice:r.indice, pilar:PILARES[r.top].n});
+    /* Só registra o clique. O InitiateCheckout é disparado pela própria Hotmart quando o checkout carrega. */
+    track('clique_comprar',{origem:'quiz', indice:r.indice, pilar:PILARES[r.top].n});
   });
 };
 
